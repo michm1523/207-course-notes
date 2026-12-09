@@ -3,32 +3,50 @@
  */
 
 public class Rectangle {
-    private double width;
-    private double height;
+  private double width;
+  private double height;
 
-    public Rectangle(double w,double h) {
-        this.width = w;
-        this.height = h;
-    }
+  /**
+   * Creates a rectangle with the given width and height.
+   *
+   * @param w the width of the rectangle
+   * @param h the height of the rectangle
+   */
+  public Rectangle(double w, double h) {
+    this.width = w;
+    this.height = h;
+  }
 
-    public double area() {
-        return width * height;
-    }
+  /**
+   * Calculates the area of this rectangle.
+   *
+   * @return the product of the width and height
+   */
+  public double area() {
+    return width * height;
+  }
 
-    /**
-     * scales the rectangle
-     * @param factor
-     */
-    public void scale(double factor) {
-      width = width * factor;
-      height = height * factor;
-    }
+  /**
+   * Scales the width and height by the given factor.
+   *
+   * @param factor the multiplier applied to both dimensions
+   */
+  public void scale(double factor) {
+    width = width * factor;
+    height = height * factor;
+  }
 
-    public boolean isLargerThan(Rectangle other){
-        if (area() > other.area()) {
-            return true;
-        } else {
-            return false;
-        }
+  /**
+   * Compares the area of this rectangle with the area of another rectangle.
+   *
+   * @param other the rectangle to compare with
+   * @return true if this rectangle has a strictly greater area
+   */
+  public boolean isLargerThan(Rectangle other) {
+    if (area() > other.area()) {
+      return true;
+    } else {
+      return false;
     }
+  }
 }
