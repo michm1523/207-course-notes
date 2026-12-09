@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 /**
  * Exercise (Chapter: APIs, JSON, and Files) — reading data from a file into objects.
@@ -109,7 +110,15 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    NumberTriangle cur = this;
+    for (int i = 0; i < path.length(); i++) {
+      if (path.charAt(i) == 'l') {
+        cur = cur.left;
+      } else {
+        cur = cur.right;
+      }
+    }
+    return cur.root;
   }
 
   /**
@@ -174,17 +183,46 @@ public class NumberTriangle {
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
 
+    ArrayList<NumberTriangle> previousLine = new ArrayList<>();
+
     String line = br.readLine();
     while (line != null) {
 
       // Remove this line when you are done; it is here so that the starter code
       // prints the contents of the file when you run it.
-      System.out.println(line);
+//      System.out.println(line);
+
+      String[] numbers = line.split(" ");
+
+
+
+
+
 
       // TODO: process the line. Splitting it on spaces gives you the numbers in
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
+
+      ArrayList<NumberTriangle> newLine = new ArrayList<>();
+      for (int i = 0; i < numbers.length; i++) {
+        newLine.add(new NumberTriangle(Integer.parseInt(numbers[i])));
+      }
+
+      if (previousLine.isEmpty()) {
+        top = newLine.get(0);
+      } else {
+        previousLine.get(0).setLeft(newLine.get(0));
+        previousLine.get(previousLine.size() - 1).setRight(newLine.get(newLine.size() - 1));
+        for (int i = 1; i < newLine.size() - 1; i++) {
+          previousLine.get(i - 1).setRight(newLine.get(i));
+          previousLine.get(i).setLeft(newLine.get(i));
+        }
+      }
+
+
+
+      previousLine = newLine;
 
       // read the next line
       line = br.readLine();

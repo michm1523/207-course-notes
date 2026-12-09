@@ -1,14 +1,18 @@
+/**
+ * Represents a rectangle, supporting getting the area and scaling dimensions.
+ */
+
 public class Rectangle {
     private double width;
     private double height;
 
-    public Rectangle(double w,double h){
-        this.width=w;
-        this.height=h;
+    public Rectangle(double w,double h) {
+        this.width = w;
+        this.height = h;
     }
 
-    public double area(){
-        return width*height;
+    public double area() {
+        return width * height;
     }
 
     /**
@@ -21,9 +25,10 @@ public class Rectangle {
     }
 
     public boolean isLargerThan(Rectangle other){
-        if(area() > other.area())
+        if (area() > other.area()) {
             return true;
-        else
+        } else {
             return false;
+        }
     }
 }
